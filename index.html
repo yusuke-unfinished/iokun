@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刻の邸 | TOKI NO TEI - 現代の静寂を愉しむ宿</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;400;700&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-base: #f8f7f5;
+            --text-main: #1a1a1a;
+            --accent-color: #a8947a;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        .serif { font-family: 'Noto Serif JP', serif; }
+
+        /* 縦書きの調整 */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: inline-block;
+        }
+
+        /* ヒーローアニメーション */
+        .hero-zoom {
+            animation: slow-zoom 25s linear infinite alternate;
+        }
+        @keyframes slow-zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* フェードイン */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ナビゲーション */
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* 画像コンテナ */
+        .img-container {
+            overflow: hidden;
+            background-color: #e5e1da;
+            position: relative;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease-out;
+            opacity: 0; /* 読み込み完了まで隠す */
+        }
+        .img-container img.loaded {
+            opacity: 1;
+        }
+        .img-container:hover img { transform: scale(1.05); }
+
+        /* スクロール線 */
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            animation: scroll-down 2s infinite;
+        }
+        @keyframes scroll-down {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-700 py-6 px-8 md:px-16 flex justify-between items-center text-white">
+        <div class="text-xl md:text-2xl tracking-[0.4em] serif font-bold">刻の邸</div>
+        <div class="hidden md:flex space-x-12 text-[10px] tracking-[0.3em] items-center uppercase">
+            <a href="#concept" class="nav-link">Concept</a>
+            <a href="#rooms" class="nav-link">Rooms</a>
+            <a href="#lifestyle" class="nav-link">Lifestyle</a>
+            <a href="#reserve" class="bg-white/10 backdrop-blur-md border border-white/30 px-8 py-2.5 hover:bg-white hover:text-black transition-all">Reservation</a>
+        </div>
+        <button class="md:hidden" id="menu-btn"><i data-lucide="menu"></i></button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-stone-900">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <!-- ヒーロー： -->
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2000&auto=format&fit=crop" 
+             alt="" 
+             class="absolute inset-0 w-full h-full object-cover hero-zoom"
+             onload="this.classList.add('loaded')">
+        
+        <div class="relative z-20 text-white text-center flex flex-col items-center px-4">
+            <div class="vertical-text h-[50vh] flex flex-col justify-center items-center">
+                <h1 class="text-3xl md:text-5xl serif tracking-[0.6em] leading-relaxed">静寂を、編む。</h1>
+                <p class="text-[9px] md:text-xs tracking-[0.4em] mt-8 opacity-70 uppercase rotate-180 mb-6 font-light">TOKI NO TEI / RETREAT</p>
+            </div>
+            <div class="absolute bottom-10 flex flex-col items-center gap-3">
+                <span class="text-[8px] tracking-[0.4em] opacity-50">SCROLL</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept -->
+    <section id="concept" class="py-32 md:py-48 bg-white px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-24 fade-in">
+                <p class="text-[9px] tracking-[0.4em] text-stone-400 mb-8 uppercase">Introduction</p>
+                <h2 class="text-2xl md:text-4xl serif leading-[2.2] mb-12">
+                    何もしないという、<br>最も贅沢な時間を。
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
+                <div class="img-container aspect-[4/5] fade-in">
+                    <!-- コンセプト： -->
+                    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=1200&auto=format&fit=crop" 
+                         alt=""
+                         onload="this.classList.add('loaded')">
+                </div>
+                <div class="space-y-8 text-stone-600 font-light text-sm leading-relaxed tracking-widest fade-in">
+                    <p>土と、木と、光。素材が持つ本来の美しさを引き出し、余計な装飾を削ぎ落とした空間。私たちは、お客様が自身の呼吸に耳を澄ませるような、穏やかな「静」のひとときを提供します。</p>
+                    <p>革製品が時を経て手に馴染むように、この場所で過ごす時間が、あなたの心に深く、静かに馴染んでいくことを願っています。</p>
+                    <div class="pt-8 flex items-center gap-4 group cursor-pointer">
+                        <span class="text-[10px] tracking-[0.3em] border-b border-stone-200 pb-1 group-hover:border-stone-800 transition-colors">OUR STORY</span>
+                        <i data-lucide="chevron-right" class="w-3 h-3 text-stone-300 group-hover:text-stone-800 transition-colors"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Banner -->
+    <section class="h-[60vh] md:h-[80vh] w-full bg-stone-100 flex flex-col md:flex-row">
+        <div class="w-full md:w-1/2 h-1/2 md:h-full img-container">
+            <!-- バナー： -->
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1500&auto=format&fit=crop" 
+                 alt=""
+                 onload="this.classList.add('loaded')">
+        </div>
+        <div class="w-full md:w-1/2 h-1/2 md:h-full bg-[#1a1a1a] flex items-center justify-center p-12 md:p-24 text-white">
+            <div class="max-w-md fade-in">
+                <h3 class="text-xl md:text-2xl serif mb-8 tracking-[0.2em]">「呼吸」を整える建築</h3>
+                <p class="text-xs md:text-sm font-light text-stone-400 leading-loose">
+                    DEPSOAの鞄が、緻密な計算と職人の勘によって仕立てられるように、この邸の梁一本、石一つにも意味があります。目に映る美しさだけでなく、肌に触れる質感、耳に届く風の音までをデザインしました。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="py-32 md:py-48 px-6 bg-[#f2f0ed]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-baseline mb-20 border-b border-stone-200 pb-10 fade-in">
+                <h2 class="text-2xl md:text-3xl serif tracking-widest">客室のご案内</h2>
+                <span class="text-[9px] tracking-[0.4em] text-stone-400 mt-4 md:mt-0 uppercase">Selected Sanctuaries</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
+                <!-- Room 1 -->
+                <div class="group fade-in">
+                    <div class="img-container aspect-video mb-8">
+                        <!-- 客室1： -->
+                        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?q=80&w=1200&auto=format&fit=crop" 
+                             alt=""
+                             onload="this.classList.add('loaded')">
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h3 class="text-lg md:text-xl serif mb-2 tracking-widest">「紬」- TSUMUGI -</h3>
+                            <p class="text-[9px] text-stone-400 tracking-widest uppercase">Contemporary Living / Minimal</p>
+                        </div>
+                        <a href="#" class="text-[9px] tracking-[0.2em] border-b border-stone-300 hover:border-black transition-colors pb-1">VIEW</a>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="group fade-in md:mt-24">
+                    <div class="img-container aspect-video mb-8">
+                        <!-- 客室2： -->
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop" 
+                             alt="[Image of リビングルーム]"
+                             onload="this.classList.add('loaded')">
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h3 class="text-lg md:text-xl serif mb-2 tracking-widest">「凪」- NAGI -</h3>
+                            <p class="text-[9px] text-stone-400 tracking-widest up
